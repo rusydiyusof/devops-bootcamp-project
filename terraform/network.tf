@@ -45,8 +45,13 @@ resource "aws_route_table" "devops_private_route" {
 
 # EIP
 resource "aws_eip" "web" {
-  instance = aws_instance.web.id
+  instance = aws_instance.web_server.id
   domain   = "vpc"
+  depends_on = [aws_internet_gateway.devops_igw]
+
+  tags = {
+    Name = "web-server-eip"
+  }
 }
 
 # GATEWAY
