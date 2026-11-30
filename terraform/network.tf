@@ -38,19 +38,31 @@ resource "aws_route_table" "devops_public_route" {
 
 resource "aws_route_table" "devops_private_route" {
   vpc_id = aws_vpc.devops_vpc.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.devops_ngw.id # route to reach SSM
+  }
   tags = {
     Name = "devops-private-route"
   }
 }
 
 # EIP
-resource "aws_eip" "web" {
+resource "aws_eip" "web_server_eip" {
   instance = aws_instance.web_server.id
   domain   = "vpc"
   depends_on = [aws_internet_gateway.devops_igw]
 
   tags = {
     Name = "web-server-eip"
+  }
+}
+
+resource "aws_eip" "nat_gateway_eip" {
+  domain   = "vpc"
+  depends_on = [aws_internet_gateway.devops_igw]
+  tags = {
+    Name = "nat-gateway-eip"
   }
 }
 
@@ -63,7 +75,8 @@ resource "aws_internet_gateway" "devops_igw" {
 }
 
 resource "aws_nat_gateway" "devops_ngw" {
-  vpc_id = aws_vpc.devops_vpc.id
+  subnet_id = aws_subnet.devops_public_subnet.id
+  allocation_id = aws_eip.nat_gateway_eip.id
   tags = {
     Name = "devops-ngw"
   }

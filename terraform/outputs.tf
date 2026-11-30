@@ -1,5 +1,5 @@
 output "web_server_ip" {
-  value = aws_instance.web_server.public_ip
+  value = aws_eip.web_server_eip.public_ip
 }
 
 output "controller_server_private_ip" {
