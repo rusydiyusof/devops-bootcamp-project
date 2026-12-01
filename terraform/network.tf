@@ -48,16 +48,19 @@ resource "aws_route_table" "devops_private_route" {
 }
 
 # EIP
-resource "aws_eip" "web_server_eip" {
-  instance   = aws_instance.web_server.id
-  domain     = "vpc"
-  depends_on = [aws_internet_gateway.devops_igw]
-
+data "aws_eip" "web_server_eip" {
   tags = {
     Name = "web-server-eip"
   }
 }
 
+resource "aws_eip_association" "web_server_eip_association" {
+  instance_id   = aws_instance.web_server.id
+  allocation_id = data.aws_eip.web_server_eip.id
+  depends_on    = [aws_internet_gateway.devops_igw]
+}
+
+# NAT
 resource "aws_eip" "nat_gateway_eip" {
   domain     = "vpc"
   depends_on = [aws_internet_gateway.devops_igw]
