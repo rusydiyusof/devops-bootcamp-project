@@ -70,3 +70,19 @@ resource "aws_iam_instance_profile" "monitoring_ssm_profile" {
   name = "monitoring-ssm-profile"
   role = aws_iam_role.monitoring_ssm_role.name
 }
+
+resource "aws_iam_role_policy" "controller_ssm_parameter_access" {
+  name = "controller-ssm-parameter-access"
+  role = aws_iam_role.controller_ssm_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = "ssm:GetParameter"
+        Resource = "arn:aws:ssm:ap-southeast-1:${data.aws_caller_identity.my_account.account_id}:parameter/devops-bootcamp/controller-ssh-key"
+      }
+    ]
+  })
+}
