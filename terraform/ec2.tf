@@ -8,9 +8,9 @@ data "aws_ami" "my_ami" {
   }
 }
 
-resource "aws_key_pair" "controller" {
-  key_name   = "controller-key"
-  public_key = file("${path.module}/controller_key.pub")
+resource "aws_key_pair" "ansible" {
+  key_name   = "ssh-key"
+  public_key = file("${path.module}/ssh_key.pub")
 }
 
 resource "aws_instance" "web_server" {
@@ -21,7 +21,7 @@ resource "aws_instance" "web_server" {
 
   vpc_security_group_ids = [aws_security_group.devops_public_sg.id]
   iam_instance_profile   = aws_iam_instance_profile.web_ssm_profile.name
-  key_name               = aws_key_pair.controller.key_name
+  key_name               = aws_key_pair.ansible.key_name
   tags = {
     Name = "web-server"
   }
@@ -50,7 +50,7 @@ resource "aws_instance" "monitoring_server_private" {
   vpc_security_group_ids      = [aws_security_group.devops_private_sg.id]
   iam_instance_profile        = aws_iam_instance_profile.monitoring_ssm_profile.name
   associate_public_ip_address = false
-  key_name                    = aws_key_pair.controller.key_name
+  key_name                    = aws_key_pair.ansible.key_name
   tags = {
     Name = "monitoring-server-private"
   }

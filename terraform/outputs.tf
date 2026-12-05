@@ -10,14 +10,14 @@ output "monitoring_server_private_ip" {
   value = aws_instance.monitoring_server_private.private_ip
 }
 
-output "ssm_command_1" {
+output "ssm_command_web" {
   value = "aws ssm start-session --target ${aws_instance.web_server.id}"
 }
 
-output "ssm_command_2" {
+output "ssm_command_controller" {
   value = "aws ssm start-session --target ${aws_instance.controller_server_private.id}"
 }
 
-output "ssm_command_3" {
+output "ssm_command_monitoring" {
   value = "aws ssm start-session --target ${aws_instance.monitoring_server_private.id}"
 }
