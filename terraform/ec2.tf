@@ -10,7 +10,7 @@ data "aws_ami" "my_ami" {
 
 resource "aws_key_pair" "ansible" {
   key_name   = "ssh-key"
-  public_key = file(pathexpand("~/.ssh/id_ed25519.pub"))
+  public_key = file("${path.module}/ssh_key.pub")
 }
 
 resource "aws_instance" "web_server" {
