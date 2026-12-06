@@ -31,7 +31,8 @@ jobs:
           REPOSITORY: devops-bootcamp/final-project-rusydiyusof
           IMAGE_TAG: ${{ github.sha }}
         run: |
-          docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG app/
+          docker build -t $REGISTRY/$REPOSITORY:$IMAGE_TAG -t $REGISTRY/$REPOSITORY:latest app/
           docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
+          docker push $REGISTRY/$REPOSITORY:latest
       - name: Get AWS Caller Identity
         run: aws sts get-caller-identity
