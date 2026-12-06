@@ -44,3 +44,7 @@ terraform.rc
 controller_key
 id_ed25519
 id_ed25519.pub
+
+# Node build dependencies
+node_modules/
+dist/
