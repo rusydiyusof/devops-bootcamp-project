@@ -1,0 +1,39 @@
+- name: Web Server Pull and Run Container
+  hosts: web
+  become: true
+  vars:
+    ecr_registry: 984774735197.dkr.ecr.ap-southeast-1.amazonaws.com
+    ecr_repo: devops-bootcamp/final-project-rusydiyusof
+    image_tag: latest
+    container_name: ship-project
+  tasks:
+    - name: Install ECR Credentials Helper
+      package:
+        name: amazon-ecr-credential-helper
+        state: present
+        update_cache: true
+
+    - name: Create Docker Config Directory
+      file:
+        path: /root/.docker
+        state: directory
+
+    - name: Copy ECR Credentials Helper Config
+      copy:
+        content: '{"credHelpers": {"{{ ecr_registry }}": "ecr-login"}}'
+        dest: /root/.docker/config.json
+
+    - name: Pull latest container image from ECR
+      community.docker.docker_image_pull:
+        name: "{{ ecr_registry }}/{{ ecr_repo }}"
+        tag: "{{ image_tag }}"
+        pull: always
+    
+    - name: Run container from ECR image
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ ecr_registry }}/{{ ecr_repo }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "80:80"
