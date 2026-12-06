@@ -1,0 +1,23 @@
+- name: Deploy monitoring stack
+  hosts: monitoring
+  become: true
+  tasks:
+    - name: Create stack directory
+      file:
+        path: /opt/monitoring
+        state: directory
+
+    - name: Setup prometheus config
+      copy:
+        src: prometheus.yaml
+        dest: /opt/monitoring/prometheus.yaml
+
+    - name: Setup docker config
+      copy:
+        src: compose.yaml
+        dest: /opt/monitoring/compose.yaml
+
+    - name: Spin up containers
+      community.docker.docker_compose_v2:
+        project_src: /opt/monitoring
+        state: present
