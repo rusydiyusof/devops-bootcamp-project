@@ -18,7 +18,8 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:rusydiyusof/devops-bootcamp-project:ref:refs/heads/main"]
+      # values   = ["repo:rusydiyusof/devops-bootcamp-project:ref:refs/heads/main"]
+      values = ["repo:rusydiyusof@306436326/devops-bootcamp-project@1476653400:ref:refs/heads/main"]
     }
   }
 }
