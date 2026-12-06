@@ -17,6 +17,11 @@
         src: compose.yaml
         dest: /opt/monitoring/compose.yaml
 
+    - name: Setup grafana config
+      copy:
+        src: grafana
+        dest: /opt/monitoring/
+
     - name: Spin up containers
       community.docker.docker_compose_v2:
         project_src: /opt/monitoring
