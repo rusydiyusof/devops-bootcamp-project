@@ -9,8 +9,8 @@
 
     - name: Setup prometheus config
       copy:
-        src: prometheus.yaml
-        dest: /opt/monitoring/prometheus.yaml
+        src: prometheus
+        dest: /opt/monitoring/
 
     - name: Setup docker config
       copy:
