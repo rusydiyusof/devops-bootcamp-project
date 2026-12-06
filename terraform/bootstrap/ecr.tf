@@ -22,13 +22,14 @@ data "aws_iam_policy_document" "ecr_push_docker_image" {
       "ecr:UploadLayerPart",
       "ecr:CompleteLayerUpload",
       "ecr:PutImage",
+      "ecr:BatchGetImage"
     ]
     resources = [aws_ecr_repository.fp_ecr_repo.arn]
   }
 }
 
 resource "aws_iam_role_policy" "ecr_push_docker_image" {
-  name = "ecr-push-docker-image"
-  role = aws_iam_role.github_actions.id
+  name   = "ecr-push-docker-image"
+  role   = aws_iam_role.github_actions.id
   policy = data.aws_iam_policy_document.ecr_push_docker_image.json
 }
