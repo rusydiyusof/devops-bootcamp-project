@@ -22,6 +22,26 @@
         src: grafana
         dest: /opt/monitoring/
 
+    - name: Get tunnel token from Parameter Store
+      command: >
+        aws ssm get-parameter
+        --name /devops-bootcamp/tunnel-token
+        --with-decryption
+        --query Parameter.Value
+        --output text
+      delegate_to: localhost
+      become: false
+      register: tunnel_token
+      changed_when: false
+      no_log: true
+
+    - name: Write tunnel token to .env
+      copy:
+        content: "TUNNEL_TOKEN={{ tunnel_token.stdout }}\n"
+        dest: /opt/monitoring/.env
+        mode: "0600"
+      no_log: true
+
     - name: Spin up containers
       community.docker.docker_compose_v2:
         project_src: /opt/monitoring

@@ -25,6 +25,11 @@ resource "aws_instance" "web_server" {
   tags = {
     Name = "web-server"
   }
+
+  # keep running servers when Ubuntu publishes a newer AMI
+  lifecycle {
+    ignore_changes = [ami]
+  }
 }
 
 resource "aws_instance" "controller_server_private" {
@@ -38,6 +43,10 @@ resource "aws_instance" "controller_server_private" {
   associate_public_ip_address = false
   tags = {
     Name = "controller-server-private"
+  }
+
+  lifecycle {
+    ignore_changes = [ami]
   }
 }
 
@@ -53,5 +62,9 @@ resource "aws_instance" "monitoring_server_private" {
   key_name                    = aws_key_pair.ansible.key_name
   tags = {
     Name = "monitoring-server-private"
+  }
+
+  lifecycle {
+    ignore_changes = [ami]
   }
 }
